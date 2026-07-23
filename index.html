@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>SASTRAVERSE '26 | National Intercollege Tech & Cultural Odyssey - SASTRA Deemed University</title>
+  <meta name="description" content="National Intercollege Tech & Cultural Odyssey hosted by SASTRA Deemed University, Chennai Campus. Experience our 3D WebGL portal and register for 30+ events, hackathons, robotics, and cultural showdowns!">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800;900&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+</head>
+<body class="spatial-ui">
+  <div id="webgl-container" aria-hidden="true">
+    <canvas id="canvas-3d"></canvas>
+  </div>
+  <div id="ambient-mesh-wrapper" aria-hidden="true">
+    <div class="hud-overlay-top-left"></div>
+    <div class="hud-overlay-bottom-right"></div>
+    <div class="aurora-mesh-1"></div>
+    <div class="aurora-mesh-2"></div>
+  </div>
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="brand">
+        <div class="brand-hud-box">
+          <span class="hud-status-dot"></span>
+          <span class="brand-badge">CHENNAI CAMPUS</span>
+        </div>
+        <div>
+          <span class="brand-title" id="navbar-brand-title">SASTRAVERSE '26</span>
+          <span class="brand-subtitle">SASTRA DEEMED UNIVERSITY</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active">Portal</a></li>
+        <li><a href="#events" class="nav-link">Competitions</a></li>
+        <li><a href="#timeline" class="nav-link">Schedule</a></li>
+        <li><a href="#rules" class="nav-link">Rules</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#registration" class="nav-cta tilt-card" data-tilt data-tilt-scale="1.05">
+          <span class="cta-glow"></span>
+          <span class="cta-text">Register Now</span>
+        </a>
+        <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+          <div class="mobile-menu-bars">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <div class="mobile-nav-inner">
+        <a href="#hero" class="mobile-nav-link">Portal</a>
+        <a href="#events" class="mobile-nav-link">Competitions</a>
+        <a href="#timeline" class="mobile-nav-link">Schedule</a>
+        <a href="#rules" class="mobile-nav-link">Rules & Eligibility</a>
+        <a href="#faq" class="mobile-nav-link">FAQ</a>
+        <a href="#registration" class="mobile-nav-cta">Register Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="hero">
+      <div class="container hero-container">
+        <div class="hero-hud-badge gsap-hero-reveal">
+          <span class="hud-text">Official National Intercollege Tech & Cultural Symposium</span>
+        </div>
+        
+        <h1 class="hero-title gsap-hero-reveal">
+          EXPERIENCE THE <span class="hologram-text">SASTRAVERSE</span><br>
+          <span class="sub-headline">National Intercollege Fest '26</span>
+        </h1>
+        
+        <p class="hero-subtitle gsap-hero-reveal">
+          Welcome to the next dimension of intercollege technical & cultural showdowns at <strong>SASTRA Deemed University, Chennai Campus</strong>. Immerse yourself in our interactive 3D WebGL portal, explore 30+ elite competitions, and claim prestigious championship shields and merit certificates.
+        </p>
+
+        <div class="hero-datetime-bar gsap-hero-reveal" id="hero-datetime-bar">
+          <span class="dt-item"><strong class="dt-label">DATE:</strong> Oct 16, 2026</span>
+          <span class="dt-divider">•</span>
+          <span class="dt-item"><strong class="dt-label">TIME:</strong> 09:00 AM - 05:00 PM</span>
+        </div>
+
+        <div class="countdown-box gsap-hero-reveal" id="countdown-box" aria-label="Countdown to SASTRAVERSE 2026">
+          <div class="countdown-unit tilt-card" data-tilt data-tilt-max="8">
+            <div class="unit-inner">
+              <span class="countdown-number" id="cd-days">00</span>
+              <span class="countdown-label">DAYS</span>
+            </div>
+            <div class="hud-corner-tl"></div><div class="hud-corner-br"></div>
+          </div>
+          <div class="countdown-unit tilt-card" data-tilt data-tilt-max="8">
+            <div class="unit-inner">
+              <span class="countdown-number" id="cd-hours">00</span>
+              <span class="countdown-label">HOURS</span>
+            </div>
+            <div class="hud-corner-tl"></div><div class="hud-corner-br"></div>
+          </div>
+          <div class="countdown-unit tilt-card" data-tilt data-tilt-max="8">
+            <div class="unit-inner">
+              <span class="countdown-number" id="cd-mins">00</span>
+              <span class="countdown-label">MINUTES</span>
+            </div>
+            <div class="hud-corner-tl"></div><div class="hud-corner-br"></div>
+          </div>
+          <div class="countdown-unit tilt-card" data-tilt data-tilt-max="8">
+            <div class="unit-inner">
+              <span class="countdown-number" id="cd-secs">00</span>
+              <span class="countdown-label">SECONDS</span>
+            </div>
+            <div class="hud-corner-tl"></div><div class="hud-corner-br"></div>
+          </div>
+        </div>
+
+        <div class="hero-actions gsap-hero-reveal">
+          <a href="#events" class="btn btn-primary-hud tilt-card" data-tilt data-tilt-scale="1.05">
+            <span class="btn-border-glow"></span>
+            <span>Explore All Competitions</span>
+          </a>
+          <a href="#registration" class="btn btn-secondary-hud tilt-card" data-tilt data-tilt-scale="1.05">
+            <span>Google Form Enrollment</span>
+          </a>
+        </div>
+
+        <div class="stats-grid" id="stats-grid">
+        </div>
+      </div>
+    </section>
+
+    <section class="events-section" id="events">
+      <div class="container">
+        <div class="section-header gsap-scroll-fade">
+          <span class="section-tag">Arena Classifications</span>
+          <h2 class="section-title">Intercollege Competitions</h2>
+          <p class="section-desc">
+            Explore our high-stakes flagship hackathons, robotics arenas, competitive coding sprints, and cultural showdowns. Click anywhere on any card to view full descriptions, rules, and student coordinator contacts.
+          </p>
+        </div>
+        <div class="filter-tabs gsap-scroll-fade" id="filter-tabs">
+        </div>
+
+        <div class="events-grid" id="events-grid">
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule-section" id="timeline">
+      <div class="container">
+        <div class="section-header gsap-scroll-fade">
+          <span class="section-tag">Single-Day Symposium</span>
+          <h2 class="section-title">October 16 Schedule</h2>
+          <p class="section-desc">
+            An action-packed single day across our computing labs, open-air theatre, and Vivekananda Auditorium at SASTRA Chennai Campus. Select a timeline phase below.
+          </p>
+        </div>
+        <div class="schedule-tabs gsap-scroll-fade" id="schedule-tabs">
+        </div>
+        <div class="timeline-container gsap-scroll-fade">
+          <div class="timeline-hud-frame">
+            <div class="hud-corner-tl"></div><div class="hud-corner-tr"></div>
+            <div class="hud-corner-bl"></div><div class="hud-corner-br"></div>
+            <h3 class="timeline-header" id="timeline-header">Morning Phase Itinerary</h3>
+            <div class="timeline-list" id="timeline-list">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="rules-section" id="rules">
+      <div class="container">
+        <div class="section-header gsap-scroll-fade">
+          <span class="section-tag">University Protocols</span>
+          <h2 class="section-title">Rules & Eligibility Check</h2>
+          <p class="section-desc">
+            SASTRA Deemed University maintains strict ethical conduct, physical ID inspections, and transparent judging. Expand any tab below for full details.
+          </p>
+        </div>
+
+        <div class="accordion-container gsap-scroll-fade" id="rules-accordion">
+        </div>
+      </div>
+    </section>
+    <section class="registration-section" id="registration">
+      <div class="container">
+        <div class="registration-card tilt-card gsap-scroll-fade" data-tilt data-tilt-max="5">
+          <div class="hud-corner-tl"></div><div class="hud-corner-tr"></div>
+          <div class="hud-corner-bl"></div><div class="hud-corner-br"></div>
+          
+          <span class="reg-badge">Official Enrollment Portal</span>
+          <h2 class="reg-title">Register For SASTRAVERSE '26</h2>
+          <p class="reg-desc">
+            Secure your contingent's participation. You can either fill out our integrated Google Form below or open it directly in a separate browser tab.
+          </p>
+
+          <div class="reg-buttons">
+            <button class="btn btn-primary-hud" id="toggle-embed-form-btn">
+              <span>Initialize Embedded Google Form</span>
+            </button>
+            <button class="btn btn-secondary-hud" id="open-external-form-btn">
+              <span>Open Google Form in New Tab</span>
+            </button>
+          </div>
+
+          <!-- Embedded Google Form Container -->
+          <div class="google-form-preview" id="google-form-preview-container">
+            <div class="preview-hud-topbar">
+              <span>SASTRA DEEMED UNIVERSITY - SECURE GOOGLE FORM ENROLLMENT</span>
+              <span class="hud-status-active">Connected</span>
+            </div>
+            <iframe src="" title="SASTRA Fest Official Google Form Registration">
+              Loading Google Form Registration...
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="partners-section" id="partners">
+      <div class="container">
+        <div class="section-header gsap-scroll-fade">
+          <span class="section-tag">Ecosystem Partners</span>
+          <h2 class="section-title">Sponsors & Convener Network</h2>
+          <p class="section-desc">
+            Supported by international technology leaders and dedicated faculty coordinators at SASTRA Deemed University, Chennai Campus.
+          </p>
+        </div>
+
+        <h3 class="subsection-title gsap-scroll-fade">Title & Tech Sponsors</h3>
+        <div class="partners-grid gsap-scroll-fade" id="partners-grid">
+        </div>
+
+        <h3 class="subsection-title gsap-scroll-fade" style="margin-top: 60px;">Faculty Conveners & Student Leadership</h3>
+        <div class="partners-grid contacts-grid gsap-scroll-fade" id="contacts-grid">
+        </div>
+      </div>
+    </section>
+    <section class="rules-section" id="faq">
+      <div class="container">
+        <div class="section-header gsap-scroll-fade">
+          <span class="section-tag">Knowledge Base</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-desc">
+            Instant answers regarding single-day transport to Chennai campus, schedule harmony, and trophy distribution.
+          </p>
+        </div>
+
+        <div class="accordion-container gsap-scroll-fade" id="faq-accordion">
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="modal-overlay" id="event-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content tilt-card" id="modal-content-box">
+      <div class="hud-corner-tl"></div><div class="hud-corner-tr"></div>
+      <div class="hud-corner-bl"></div><div class="hud-corner-br"></div>
+      <button class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      <div class="modal-banner-container">
+        <img id="modal-image" class="modal-banner-img" src="" alt="Competition Banner">
+      </div>
+
+      <div class="modal-header">
+        <span class="modal-tag" id="modal-tag">FLAGSHIP</span>
+        <h3 class="modal-title" id="modal-title">Event Title</h3>
+      </div>
+
+      <div class="modal-grid">
+        <div class="modal-spec-item"><strong style="color:var(--text-muted)">REWARD:</strong> <span id="modal-prize" style="color:var(--gold); font-weight:800">Championship Trophy</span></div>
+        <div class="modal-spec-item"><strong style="color:var(--text-muted)">TEAM SIZE:</strong> <span id="modal-team" style="color:var(--text-main)">2-4 Members</span></div>
+        <div class="modal-spec-item"><strong style="color:var(--text-muted)">ENTRY FEE:</strong> <span id="modal-fee" style="color:var(--accent-cyan)">Free</span></div>
+        <div class="modal-spec-item"><strong style="color:var(--text-muted)">VENUE & DATE:</strong> <span id="modal-venue" style="color:var(--text-main)">Turing Lab</span> (<span id="modal-date">Oct 16</span>)</div>
+      </div>
+
+      <h4 class="modal-section-heading">Full Competition Overview</h4>
+      <p class="modal-full-desc" id="modal-full-desc">
+        Detailed event description will appear here.
+      </p>
+
+      <h4 class="modal-section-heading">Arena Protocols & Evaluation Rules</h4>
+      <ul class="modal-rules-list" id="modal-rules-list">
+      </ul>
+
+      <h4 class="modal-section-heading" style="margin-top: 24px;">Student Coordinators & Contacts</h4>
+      <div class="modal-coordinators">
+        <div class="coord-list" id="modal-coordinators-list">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-primary-hud" id="modal-register-cta" style="width: 100%;">
+          <span>Open Registration Form For This Competition</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom: 16px;">
+            <span class="brand-title" style="font-size: 1.4rem;">SASTRAVERSE '26</span>
+          </div>
+          <p>
+            SASTRA Deemed University - Chennai Campus Intercollege Working Model.<br>
+            Powered by Three.js WebGL 3D Spatial UI & GSAP Motion Intelligence.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Navigation</h4>
+          <ul>
+            <li><a href="#hero">3D Portal & Countdown</a></li>
+            <li><a href="#events">All 30+ Competitions</a></li>
+            <li><a href="#timeline">October 16 Schedule</a></li>
+            <li><a href="#rules">Eligibility & ID Protocol</a></li>
+          </ul>
+        </div>
+        <div class="footer-col" style="min-width: 280px;">
+          <h4>Venue & Live Map</h4>
+          <div class="footer-location-box">
+            <p style="margin-bottom: 6px; color: #ffffff; font-weight: 700; font-size: 1.02rem;">
+              SASTRA Deemed University (Chennai Campus)
+            </p>
+            <p style="margin-bottom: 12px; font-size: 0.88rem;">
+              Thanjavur - Chennai Highway Route,<br>
+              Chennai, Tamil Nadu, India - 600119.
+            </p>
+            <div class="footer-map-embed">
+              <iframe 
+                src="https://maps.google.com/maps?q=SASTRA+Deemed+University+Chennai+Campus&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+                width="100%" 
+                height="180" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="SASTRA Chennai Campus Open Live Map">
+              </iframe>
+            </div>
+
+            <a href="https://maps.google.com/?q=SASTRA+Deemed+University+Chennai+Campus" target="_blank" rel="noopener noreferrer" class="footer-map-btn" style="width: 100%;">
+              <span>Open Full Screen Map</span>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Symposium Contacts</h4>
+          <p>
+            <strong style="color: #fff;">General Inquiries:</strong><br>
+            convener@sastra.edu<br>
+            <strong style="color: #fff;">Tech & Working Model:</strong><br>
+            webdev@sastra.edu<br>
+            <strong style="color: #fff;">Student Helpline:</strong><br>
+            +91 98765 43210
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>COPYRIGHT &copy; 2026 SASTRA DEEMED UNIVERSITY (CHENNAI CAMPUS). ALL RIGHTS RESERVED.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <script src="js/eventsData.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
